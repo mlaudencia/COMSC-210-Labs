@@ -1,0 +1,21 @@
+Hi Professor,
+
+While I was coding, I only realized midway through that I should have been
+naming my comments with the Milestone n format, but I didn't, so when I did
+rename them correctly, it changed all their commit times and made it look like
+they all were committed in a super short span of time. 
+
+Up to Milestone 4, these are the times of my commits:
+
+6d3b341 - Sun Nov 29 20:25:48 2026 - Milestone 4
+86532ab - Sun Nov 29 20:00:58 2026 - Milestone 3
+c814ad4 - Sun Nov 29 19:46:52 2026 - Small change
+d340559 - Sun Nov 29 19:43:35 2026 - 10 min update
+571b021 - Sun Nov 29 19:33:18 2026 - 10+ min update, was away
+0d0733a - Sun Nov 29 19:05:19 2026 - 10 min update
+890a422 - Sun Nov 29 18:55:39 2026 - ~10 min update
+757a448 - Sun Nov 29 18:46:58 2026 - Milestone 2
+1658bf9 - Sun Nov 29 18:42:21 2026 - Milestone 1
+
+I just don't want it to seem like I just copy pasted and quickly committed.
+That's all, thank you!
