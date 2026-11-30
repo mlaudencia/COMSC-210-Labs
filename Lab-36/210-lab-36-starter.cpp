@@ -39,16 +39,16 @@ int main() {
 
         switch (choice) {
             case 1:
-
+                addRecord(BST);
                 break;
             case 2:
-                
+                deleteRecord(BST);
                 break;
             case 3:
-                
+                searchRecord(BST);
                 break;
             case 4:
-                
+                modifyRecord(BST);
                 break;
             case 0:
                 cout << "Exiting program. Goodbye!" << endl;
@@ -89,5 +89,17 @@ void searchRecord(IntBinaryTree& BST){
     }
 }
 void modifyRecord(IntBinaryTree& BST){
-    
+    string add, del;
+    cout << "Enter the record you want to modify: ";
+    cin >> del;
+    bool exists = BST.searchNode(del);
+    if(exists){
+        cout << "Enter what its new code will be: ";
+        cin >> add;
+        BST.remove(del);
+        BST.insertNode(add);
+    }
+    else{
+        cout << "Record with code " << del << " does not exist in the BST.\n";
+    }
 }
