@@ -3,7 +3,6 @@
 #define INTBINARYTREE_H
 #include <string>
 #include <iostream>
-#include "IntBinaryTree.h"
 using namespace std;
 
 // The IntBinaryTree class manages a binary tree of integers.
