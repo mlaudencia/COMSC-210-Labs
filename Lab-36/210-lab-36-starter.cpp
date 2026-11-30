@@ -1,5 +1,6 @@
 #include <iostream>
 #include "IntBinaryTree.h"
+#include <fstream>
 using namespace std;
 
 void addRecord(IntBinaryTree& BST);
@@ -10,9 +11,18 @@ void modifyRecord(IntBinaryTree& BST);
 
 int main() {
 
-    
-    
     IntBinaryTree BST;
+
+    ifstream inFile("codes.txt");
+    if(!inFile){
+        cout << "Could not open codes.txt, please make sure that the name";
+        cout << " of the file is correct, and rerun the program.\n";
+        return 1;
+    }
+    string code;
+    while(inFile >> code){
+        BST.insertNode(code);
+    }
 
     // Code from my lab 34 below, just changed for the goal of this lab
     int choice;
@@ -50,3 +60,16 @@ int main() {
 
     return 0;
 }
+
+void addRecord(IntBinaryTree& BST){
+    string add;
+    cout << "Enter the record to add: ";
+    cin >> add;
+    BST.insertNode(add);
+    cout << "The new record has been added.\n";
+}
+
+void deleteRecord(IntBinaryTree& BST){
+}
+void searchRecord(IntBinaryTree& BST){}
+void modifyRecord(IntBinaryTree& BST){}
