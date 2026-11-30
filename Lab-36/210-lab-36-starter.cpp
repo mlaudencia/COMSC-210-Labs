@@ -27,6 +27,8 @@ int main() {
     // Code from my lab 34 below, just changed for the goal of this lab
     int choice;
 
+    BST.displayInOrder();
+    
     do {
         cout << "Binary Search Tree Menu:" << endl;
         cout << "[1] Add a record" << endl;
@@ -40,15 +42,19 @@ int main() {
         switch (choice) {
             case 1:
                 addRecord(BST);
+                BST.displayInOrder();
                 break;
             case 2:
                 deleteRecord(BST);
+                BST.displayInOrder();
                 break;
             case 3:
                 searchRecord(BST);
+                BST.displayInOrder();
                 break;
             case 4:
                 modifyRecord(BST);
+                BST.displayInOrder();
                 break;
             case 0:
                 cout << "Exiting program. Goodbye!" << endl;
@@ -73,8 +79,14 @@ void deleteRecord(IntBinaryTree& BST){
     string del;
     cout << "Enter the record to delete: ";
     cin >> del;
-    BST.remove(del);
-    cout << "The record has been deleted.\n";
+    bool exists = BST.searchNode(del);
+    if(exists){
+        BST.remove(del);
+        cout << "The record has been deleted.\n";
+    }
+    else{
+        cout << "The record does not exist.\n";
+    }
 }
 void searchRecord(IntBinaryTree& BST){
     string search;
@@ -82,10 +94,10 @@ void searchRecord(IntBinaryTree& BST){
     cin >> search;
     bool wasFound = BST.searchNode(search);
     if(wasFound){
-        cout << "Code " << search << " exists in the BST.\n";
+        cout << "Record cod " << search << " exists in the BST.\n";
     }
     else{
-        cout << "Code " << search << " does not exist in the BST.\n";
+        cout << "Record code " << search << " does not exist in the BST.\n";
     }
 }
 void modifyRecord(IntBinaryTree& BST){
@@ -94,7 +106,7 @@ void modifyRecord(IntBinaryTree& BST){
     cin >> del;
     bool exists = BST.searchNode(del);
     if(exists){
-        cout << "Enter what its new code will be: ";
+        cout << "Enter what the record's new code will be: ";
         cin >> add;
         BST.remove(del);
         BST.insertNode(add);
