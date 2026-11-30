@@ -70,6 +70,24 @@ void addRecord(IntBinaryTree& BST){
 }
 
 void deleteRecord(IntBinaryTree& BST){
+    string del;
+    cout << "Enter the record to delete: ";
+    cin >> del;
+    BST.remove(del);
+    cout << "The record has been deleted.\n";
 }
-void searchRecord(IntBinaryTree& BST){}
-void modifyRecord(IntBinaryTree& BST){}
+void searchRecord(IntBinaryTree& BST){
+    string search;
+    cout << "Enter the record to search for: ";
+    cin >> search;
+    bool wasFound = BST.searchNode(search);
+    if(wasFound){
+        cout << "Code " << search << " exists in the BST.\n";
+    }
+    else{
+        cout << "Code " << search << " does not exist in the BST.\n";
+    }
+}
+void modifyRecord(IntBinaryTree& BST){
+    
+}
