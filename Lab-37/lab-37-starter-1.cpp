@@ -26,7 +26,7 @@ int main() {
         hash_table[total].push_back(code);
     };
 
-
+    displayHundred(hash_table);
 }
 
 int gen_hash_index(string key){
@@ -44,11 +44,22 @@ void displayHundred(map<int, list<string>> ht){
     cout << "FIRST 100 MAP ENTRIES" << endl;
     while(numEntries != maxEntries){
        for(const auto& pair : ht){
-        int key = pair.first;
-        cout << "  Entries for key: " << key << endl;
         if(numEntries != maxEntries){
-            cout << "    " << pair.sec
+            int key = pair.first;
+            cout << "  Entries for key: " << key << endl;
+            for(string code : pair.second){
+                if(numEntries != maxEntries){
+                    cout << "    " << code << endl;
+                    numEntries++;
+                }
+                else{
+                    break;
+                }
+            }
         }
+        else{
+            break;
+            }
        }
     }
 };
