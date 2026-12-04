@@ -1,9 +1,15 @@
+// COMSC-210 | Lab 37 | Jeremy Laudencia
+
+// Here, I include <iostream> to handle displaying the map entries and all,
+// <fstream> to read in the data file provided in the lab instructions,
+// and <map> and <list> since we need to use them in this lab.
 #include <iostream>
 #include <fstream>
 #include <map>
 #include <list>
 using namespace std;
 
+// Here's a constant for the map entries that will be used in displayHundred().
 const int maxEntries = 100;
 
 int gen_hash_index(string key);
@@ -11,8 +17,10 @@ void displayHundred(map<int, list<string>> ht);
 
 int main() {
   
+    // Make the hash_table with the key as an int, and the value as a list
     map<int, list<string>> hash_table;
 
+    // Read in the data file, and return an error code if it cannot be read
     ifstream inFile("lab-37-data-3.txt");
     if(!inFile){
         cout << "Could not open file for reading, please make sure that the ";
@@ -21,6 +29,8 @@ int main() {
     }
     string code;
     int total;
+    // Push the codes into their respective spots in the hash_table depending
+    // on the total of the ASCII values of the characters in it
     while(inFile >> code){
         total = gen_hash_index(code);
         hash_table[total].push_back(code);
@@ -29,8 +39,14 @@ int main() {
     displayHundred(hash_table);
 }
 
+// gen_hash_index() takes in a string, and returns the ASCII value total of 
+// the characters in it
+// arguments: string key
+// returns: an integer, sum
 int gen_hash_index(string key){
     int sum = 0;
+    // The below takes in a code and goes char by char of a key, and adds its
+    // value to a total, then returns it
     for(int i = 0; i < key.length(); i++){
         char current = key[i];
         int asciiVal = (int)current;
@@ -39,9 +55,24 @@ int gen_hash_index(string key){
     return sum;
 }
 
+// displayHundred() takes in a hash table and displays the first 100 map
+// entries and their codes
+// arguments: map<int, list<string>> ht
+// returns: nothing
 void displayHundred(map<int, list<string>> ht){
     int numEntries = 0;
     cout << "FIRST 100 MAP ENTRIES" << endl;
+    // This took quite a bit of thinking for me. At first, I wrapped everything
+    // in a while loop just so that until that condition was met, it would loop
+    // but I reread the instructions wrong, which made me think about how to
+    // make the function wrong. At first, I thought I was supposed to display
+    // the first 100 LIST entries, so I wanted the loop to go until the number
+    // of codes displayed was 100, but that wasn't it.
+
+    // After I realized my mistake, I rewrote my code and used iterators to get
+    // the different stuff in the map, which I needed to touch back on. I don't
+    // think we needed to print the keys with the codes, but I think it is good
+    // practice to have organization in displays like that.
     for(const auto& pair : ht){
         if(numEntries != maxEntries){
             int key = pair.first;
