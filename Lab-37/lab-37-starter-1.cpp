@@ -1,11 +1,15 @@
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
-int sum_ascii(string key);
+int gen_hash_index(string key);
 
 int main() {
   
+    map<int, list<string>> hash_table;
+
     ifstream inFile("lab-37-data-3.txt");
     if(!inFile){
         cout << "Could not open file for reading, please make sure that the ";
@@ -13,14 +17,12 @@ int main() {
         return 1;
     }
     string code;
-    int total = 0;
     while(inFile >> code){
-        total += sum_ascii(code);
-    }
-    cout << "Total of ASCII values: " << total << endl;
+
+    };
 }
 
-int sum_ascii(string key){
+int gen_hash_index(string key){
     int sum = 0;
     for(int i = 0; i < key.length(); i++){
         char current = key[i];
