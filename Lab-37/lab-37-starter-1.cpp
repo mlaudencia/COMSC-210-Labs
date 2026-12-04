@@ -41,10 +41,16 @@ int gen_hash_index(string key){
 
 void displayHundred(map<int, list<string>> ht){
     int numEntries = 0;
+    cout << "FIRST 100 MAP ENTRIES" << endl;
     while(numEntries != maxEntries){
-        cout << "Entries for key:" 
+       for(const auto& pair : ht){
+        int key = pair.first;
+        cout << "  Entries for key: " << key << endl;
+        if(numEntries != maxEntries){
+            cout << "    " << pair.sec
+        }
+       }
     }
-    
 };
 
 /* 
