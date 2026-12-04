@@ -4,7 +4,10 @@
 #include <list>
 using namespace std;
 
+const int maxEntries = 100;
+
 int gen_hash_index(string key);
+void displayHundred(map<int, list<string>> ht);
 
 int main() {
   
@@ -17,9 +20,13 @@ int main() {
         return 1;
     }
     string code;
+    int total;
     while(inFile >> code){
-
+        total = gen_hash_index(code);
+        hash_table[total].push_back(code);
     };
+
+
 }
 
 int gen_hash_index(string key){
@@ -31,6 +38,10 @@ int gen_hash_index(string key){
     }
     return sum;
 }
+
+void displayHundred(map<int, list<string>> ht){
+    
+};
 
 /* 
 These targets are present in the dataset and can be used for testing:
