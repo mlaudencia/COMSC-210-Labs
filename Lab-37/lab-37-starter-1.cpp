@@ -1,19 +1,23 @@
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string key);
 
 int main() {
-    // char a = 'A';
-    // cout << a << endl;
-    // cout << (int) a << endl;
-    // int b = 66;
-    // cout << b << endl;
-    // cout << (char) b << endl;
-    // return 0;
-
-    cout << sum_ascii("hello") << endl;
-    cout << sum_ascii("banananaboat") << endl;
+  
+    ifstream inFile("lab-37-data-3.txt");
+    if(!inFile){
+        cout << "Could not open file for reading, please make sure that the ";
+        cout << "name of the file is correct, and rerun the program.\n";
+        return 1;
+    }
+    string code;
+    int total = 0;
+    while(inFile >> code){
+        total += sum_ascii(code);
+    }
+    cout << "Total of ASCII values: " << total << endl;
 }
 
 int sum_ascii(string key){
