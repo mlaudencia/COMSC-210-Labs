@@ -42,27 +42,20 @@ int gen_hash_index(string key){
 void displayHundred(map<int, list<string>> ht){
     int numEntries = 0;
     cout << "FIRST 100 MAP ENTRIES" << endl;
-    while(numEntries != maxEntries){
-       for(const auto& pair : ht){
+    for(const auto& pair : ht){
         if(numEntries != maxEntries){
             int key = pair.first;
             cout << "  Entries for key: " << key << endl;
             for(string code : pair.second){
-                if(numEntries != maxEntries){
                     cout << "    " << code << endl;
-                    numEntries++;
-                }
-                else{
-                    break;
-                }
             }
+            numEntries++;
         }
         else{
             break;
             }
        }
-    }
-};
+}
 
 /* 
 These targets are present in the dataset and can be used for testing:
