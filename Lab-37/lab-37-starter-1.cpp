@@ -1,17 +1,29 @@
 #include <iostream>
 using namespace std;
 
+int sum_ascii(string key);
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
+    // char a = 'A';
+    // cout << a << endl;
+    // cout << (int) a << endl;
+    // int b = 66;
+    // cout << b << endl;
+    // cout << (char) b << endl;
+    // return 0;
 
-    return 0;
+    cout << sum_ascii("hello") << endl;
+    cout << sum_ascii("banananaboat") << endl;
+}
+
+int sum_ascii(string key){
+    int sum = 0;
+    for(int i = 0; i < key.length(); i++){
+        char current = key[i];
+        int asciiVal = (int)current;
+        sum += asciiVal;
+    }
+    return sum;
 }
 
 /* 
