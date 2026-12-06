@@ -37,6 +37,45 @@ int main() {
     };
 
     displayHundred(hash_table);
+
+    int choice;
+        
+        do {
+            cout << "Hash Table Menu:" << endl;
+            cout << "[1] Print first 100 entries" << endl;
+            cout << "[2] Search for key" << endl;
+            cout << "[3] Add a key" << endl;
+            cout << "[4] Remove a key" << endl;
+            cout << "[5] Modify a key" << endl;
+            cout << "[0] Exit" << endl;
+            cout << "Enter your choice: ";
+            cin >> choice;
+
+            switch (choice) {
+                case 1:
+                    displayHundred(hash_table);
+                    break;
+                case 2:
+
+                    break;
+                case 3:
+                    
+                    break;
+                case 4:
+                    
+                    break;
+                case 5:
+
+                    break;
+                case 0:
+                    cout << "Exiting program. Goodbye!" << endl;
+                    break;
+                default:
+                    cout << "Invalid choice. Please try again.\n" << endl;
+            }
+        } while (choice != 0);
+
+        return 0;
 }
 
 // gen_hash_index() takes in a string, and returns the ASCII value total of 
