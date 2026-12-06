@@ -40,6 +40,10 @@ int main() {
         hash_table[total].push_back(code);
     };
 
+    cout << gen_hash_index("536B9DFC93AF") << endl;
+    cout << gen_hash_index("1DA9D64D02A0") << endl;
+    cout << gen_hash_index("666D109AA22E") << endl;
+    cout << gen_hash_index("E1D2665B21EA") << endl;
     int choice;
         
         do {
@@ -130,11 +134,10 @@ void displayHundred(map<int, list<string>> ht){
 }
 
 void searchHash(map<int, list<string>> ht){
-    string search;
-    cout << "What  would you like to search for?: ";
+    int search;
+    cout << "What key would you like to search for?: ";
     cin >> search;
-    int key
-    auto it = 
+    auto it = ht.find(search);
     if(it != ht.end()){
         cout << "Found key " << search << "!\n";
         cout << search << " has entries:\n" << endl;
