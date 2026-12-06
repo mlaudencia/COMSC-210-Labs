@@ -14,6 +14,10 @@ const int maxEntries = 100;
 
 int gen_hash_index(string key);
 void displayHundred(map<int, list<string>> ht);
+void searchHash(map<int, list<string>> ht);
+void addHash(map<int, list<string>> ht);
+void removeHash(map<int, list<string>> ht);
+void modifyHash(map<int, list<string>> ht);
 
 int main() {
   
@@ -126,6 +130,24 @@ void displayHundred(map<int, list<string>> ht){
             }
        }
 }
+
+void searchHash(map<int, list<string>> ht){
+    int search;
+    cout << "What key would you like to search for?: ";
+    cin >> search;
+    auto it = ht.find(search);
+    if(it != ht.end()){
+        cout << "Found key " << search << "!\n";
+        cout << search << " has entries:\n" << endl;
+        for()
+
+    }
+
+}
+void addHash(map<int, list<string>> ht){}
+void removeHash(map<int, list<string>> ht){}
+void modifyHash(map<int, list<string>> ht){}
+
 
 /* 
 These targets are present in the dataset and can be used for testing:
