@@ -15,9 +15,9 @@ const int maxEntries = 100;
 int gen_hash_index(string key);
 void displayHundred(map<int, list<string>> ht);
 void searchHash(map<int, list<string>> ht);
-void addHash(map<int, list<string>> ht);
-void removeHash(map<int, list<string>> ht);
-void modifyHash(map<int, list<string>> ht);
+void addHash(map<int, list<string>>& ht);
+void removeHash(map<int, list<string>>& ht);
+void modifyHash(map<int, list<string>>& ht);
 
 int main() {
   
@@ -40,8 +40,6 @@ int main() {
         hash_table[total].push_back(code);
     };
 
-    displayHundred(hash_table);
-
     int choice;
         
         do {
@@ -60,7 +58,7 @@ int main() {
                     displayHundred(hash_table);
                     break;
                 case 2:
-
+                    searchHash(hash_table);
                     break;
                 case 3:
                     
@@ -69,7 +67,7 @@ int main() {
                     
                     break;
                 case 5:
-
+                    
                     break;
                 case 0:
                     cout << "Exiting program. Goodbye!" << endl;
@@ -117,7 +115,7 @@ void displayHundred(map<int, list<string>> ht){
     // think we needed to print the keys with the codes, but I think it is good
     // practice to have organization in displays like that.
     for(const auto& pair : ht){
-        if(numEntries != maxEntries){
+        if(numEntries < maxEntries){
             int key = pair.first;
             cout << "  Entries for key: " << key << endl;
             for(string code : pair.second){
@@ -132,21 +130,26 @@ void displayHundred(map<int, list<string>> ht){
 }
 
 void searchHash(map<int, list<string>> ht){
-    int search;
-    cout << "What key would you like to search for?: ";
+    string search;
+    cout << "What  would you like to search for?: ";
     cin >> search;
-    auto it = ht.find(search);
+    int key
+    auto it = 
     if(it != ht.end()){
         cout << "Found key " << search << "!\n";
         cout << search << " has entries:\n" << endl;
-        for()
-
+        for(string& code: it->second){
+            cout << "  " << code << endl;
+        }
+        cout << endl;
     }
+    else
+        cout << "Key not found.\n\n";
 
 }
-void addHash(map<int, list<string>> ht){}
-void removeHash(map<int, list<string>> ht){}
-void modifyHash(map<int, list<string>> ht){}
+void addHash(map<int, list<string>>& ht){}
+void removeHash(map<int, list<string>>& ht){}
+void modifyHash(map<int, list<string>>& ht){}
 
 
 /* 
