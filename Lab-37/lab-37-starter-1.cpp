@@ -198,11 +198,24 @@ void modifyHash(map<int, list<string>>& ht){
         for(string& code: it->second){
             if(code == modify){
                 string newCode;
-                cout << ""
+                cout << "What would you like to change the code into?: ";
+                cin >> newCode;
+                while(newCode.length() != codeLength){
+                    cout << "The code must be 12-characters long, please type another ";
+                    cout << "code: ";
+                    cin >> newCode;
+                }
+
+                int newKey = gen_hash_index(newCode);
+                ht[key].remove(modify);
+                ht[newKey].push_back(newCode);
+                
+                cout << "The code has been modified accordingly.\n\n";
             }
         }
     }
-
+    else
+        cout << "The code was not found in the hash table.\n\n";
 }
 
 
