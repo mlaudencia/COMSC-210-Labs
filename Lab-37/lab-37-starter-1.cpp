@@ -7,11 +7,13 @@
 #include <fstream>
 #include <map>
 #include <list>
+#include <algorithm>
 using namespace std;
 
 // Here's a constant for the map entries that will be used in displayHundred().
 const int maxEntries = 100;
 const int codeLength = 12;
+const int cinIgnoreLimit = 100000;
 
 int gen_hash_index(string key);
 void displayHundred(map<int, list<string>> ht);
@@ -73,7 +75,7 @@ int main() {
                     removeHash(hash_table);
                     break;
                 case 5:
-                    
+                    modifyHash(hash_table);
                     break;
                 case 0:
                     cout << "Exiting program. Goodbye!" << endl;
@@ -139,6 +141,12 @@ void searchHash(map<int, list<string>> ht){
     int search;
     cout << "What key would you like to search for?: ";
     cin >> search;
+    if(cin.fail()){
+        cout << "Invalid key, please try again (key must be an integer)";
+        cin.clear();
+        cin.ignore(cinIgnoreLimit, '\n');
+        return;
+    }
     auto it = ht.find(search);
     if(it != ht.end()){
         cout << "Found key " << search << "!\n";
@@ -172,7 +180,13 @@ void removeHash(map<int, list<string>>& ht){
     int remove;
     cout << "What key would you like to remove?: ";
     cin >> remove;
-
+    if(cin.fail()){
+        cout << "Invalid key, please try again (key must be an integer)";
+        cin.clear();
+        cin.ignore(cinIgnoreLimit, '\n');
+        return;
+    }
+    
     auto it = ht.find(remove);
     if(it != ht.end()){
         ht.erase(remove);
@@ -195,27 +209,28 @@ void modifyHash(map<int, list<string>>& ht){
     int key = gen_hash_index(modify);
     auto it = ht.find(key);
     if(it != ht.end()){
-        for(string& code: it->second){
-            if(code == modify){
-                string newCode;
-                cout << "What would you like to change the code into?: ";
-                cin >> newCode;
-                while(newCode.length() != codeLength){
-                    cout << "The code must be 12-characters long, please type another ";
-                    cout << "code: ";
-                    cin >> newCode;
-                }
+        auto& codes = it->second;
+        auto listIt = find(codes.begin(), codes.end(), modify);
 
-                int newKey = gen_hash_index(newCode);
-                ht[key].remove(modify);
-                ht[newKey].push_back(newCode);
-                
-                cout << "The code has been modified accordingly.\n\n";
+        if(listIt != codes.end()){
+            string newCode;
+            cout << "What would you like to change the code into?: ";
+            cin >> newCode;
+            while(newCode.length() != codeLength){
+                cout << "The code must be 12-characters long, please type another ";
+                cout << "code: ";
+                cin >> newCode;
             }
+            codes.erase(listIt);
+
+            int newKey = gen_hash_index(newCode);
+            ht[newKey].push_back(newCode);
+                
+            cout << "The code has been modified accordingly.\n\n";
         }
-    }
     else
         cout << "The code was not found in the hash table.\n\n";
+}
 }
 
 
