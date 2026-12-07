@@ -57,6 +57,7 @@ int main() {
             cout << "[0] Exit" << endl;
             cout << "Enter your choice: ";
             cin >> choice;
+            cout << endl;
 
             switch (choice) {
                 case 1:
@@ -69,7 +70,7 @@ int main() {
                     addHash(hash_table);
                     break;
                 case 4:
-                    
+                    removeHash(hash_table);
                     break;
                 case 5:
                     
@@ -148,7 +149,7 @@ void searchHash(map<int, list<string>> ht){
         cout << endl;
     }
     else
-        cout << "Key not found.\n\n";
+        cout << "Key " << search << " was not found in the hash table.\n\n";
 
 }
 void addHash(map<int, list<string>>& ht){
@@ -167,7 +168,20 @@ void addHash(map<int, list<string>>& ht){
 
     cout << "Code with key of " << key << " has been added to the hash table.\n"; 
 }
-void removeHash(map<int, list<string>>& ht){}
+void removeHash(map<int, list<string>>& ht){
+    int remove;
+    cout << "What key would you like to remove?: ";
+    cin >> remove;
+
+    auto it = ht.find(remove);
+    if(it != ht.end()){
+        ht.erase(remove);
+        cout << "Key " << remove << " and its entries have been removed from ";
+        cout << "the hash table.\n\n";
+    }
+    else
+        cout << "Key " << remove << " does not exist in the has table.\n\n";
+}
 void modifyHash(map<int, list<string>>& ht){}
 
 
