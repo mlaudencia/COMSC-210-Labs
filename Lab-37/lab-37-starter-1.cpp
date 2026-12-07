@@ -182,7 +182,28 @@ void removeHash(map<int, list<string>>& ht){
     else
         cout << "Key " << remove << " does not exist in the has table.\n\n";
 }
-void modifyHash(map<int, list<string>>& ht){}
+void modifyHash(map<int, list<string>>& ht){
+    string modify;
+    cout << "What code would you like to modify?: ";
+    cin >> modify;
+    while(modify.length() != codeLength){
+        cout << "The code must be 12-characters long, please type another ";
+        cout << "code: ";
+        cin >> modify;
+    }
+
+    int key = gen_hash_index(modify);
+    auto it = ht.find(key);
+    if(it != ht.end()){
+        for(string& code: it->second){
+            if(code == modify){
+                string newCode;
+                cout << ""
+            }
+        }
+    }
+
+}
 
 
 /* 
