@@ -61,6 +61,14 @@ int main() {
             cin >> choice;
             cout << endl;
 
+            if(cin.fail()){
+                cout << "Invalid choice, please pick a choice from the display.\n\n";
+                cin.clear();
+                cin.ignore(cinIgnoreLimit, '\n');
+                choice = -1;
+                continue;
+            }
+
             switch (choice) {
                 case 1:
                     displayHundred(hash_table);
@@ -149,7 +157,7 @@ void searchHash(map<int, list<string>> ht){
     }
     auto it = ht.find(search);
     if(it != ht.end()){
-        cout << "Found key " << search << "!\n";
+        cout << "Found key " << search << "! Key ";
         cout << search << " has entries:\n" << endl;
         for(string& code: it->second){
             cout << "  " << code << endl;
@@ -181,12 +189,12 @@ void removeHash(map<int, list<string>>& ht){
     cout << "What key would you like to remove?: ";
     cin >> remove;
     if(cin.fail()){
-        cout << "Invalid key, please try again (key must be an integer)";
+        cout << "Invalid key, please try again (key must be an integer)\n\n";
         cin.clear();
         cin.ignore(cinIgnoreLimit, '\n');
         return;
     }
-    
+
     auto it = ht.find(remove);
     if(it != ht.end()){
         ht.erase(remove);
@@ -228,9 +236,11 @@ void modifyHash(map<int, list<string>>& ht){
                 
             cout << "The code has been modified accordingly.\n\n";
         }
+        else
+            cout << "The code was not found in the hash table.\n\n";
+    }
     else
         cout << "The code was not found in the hash table.\n\n";
-}
 }
 
 
