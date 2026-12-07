@@ -11,6 +11,7 @@ using namespace std;
 
 // Here's a constant for the map entries that will be used in displayHundred().
 const int maxEntries = 100;
+const int codeLength = 12;
 
 int gen_hash_index(string key);
 void displayHundred(map<int, list<string>> ht);
@@ -65,7 +66,7 @@ int main() {
                     searchHash(hash_table);
                     break;
                 case 3:
-                    
+                    addHash(hash_table);
                     break;
                 case 4:
                     
@@ -150,7 +151,22 @@ void searchHash(map<int, list<string>> ht){
         cout << "Key not found.\n\n";
 
 }
-void addHash(map<int, list<string>>& ht){}
+void addHash(map<int, list<string>>& ht){
+    string add;
+    cout << "Please type the code that you would like to add: ";
+    cin >> add;
+    while(add.length() != codeLength){
+        cout << "The code must be 12-characters long, please type another ";
+        cout << "code: ";
+        cin >> add;
+    }
+
+    int key = gen_hash_index(add);
+
+    ht[key].push_back(add);
+
+    cout << "Code with key of " << key << " has been added to the hash table.\n"; 
+}
 void removeHash(map<int, list<string>>& ht){}
 void modifyHash(map<int, list<string>>& ht){}
 
