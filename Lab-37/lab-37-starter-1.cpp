@@ -43,10 +43,6 @@ int main() {
         hash_table[total].push_back(code);
     };
 
-    cout << gen_hash_index("536B9DFC93AF") << endl;
-    cout << gen_hash_index("1DA9D64D02A0") << endl;
-    cout << gen_hash_index("666D109AA22E") << endl;
-    cout << gen_hash_index("E1D2665B21EA") << endl;
     int choice;
         
         do {
@@ -61,10 +57,14 @@ int main() {
             cin >> choice;
             cout << endl;
 
+            // I feel like usually, I don't validate my menu choices because
+            // of the default below, but I added this after finding a cin error
+            // in one of my functions below, so just in case, this is here. 
             if(cin.fail()){
                 cout << "Invalid choice, please pick a choice from the display.\n\n";
                 cin.clear();
                 cin.ignore(cinIgnoreLimit, '\n');
+                // This just makes it so the choice doesn't hit the != 0 below.
                 choice = -1;
                 continue;
             }
