@@ -1,0 +1,45 @@
+20260105|104782|49.99|Monthly Membership
+20260108|138519|12.50|Protein Shake
+20260111|145013|25.00|Day Pass Guest
+20260114|153987|49.99|Monthly Membership
+20260117|169574|8.75|Electrolyte Drink
+20260119|172405|65.00|Personal Training Session
+20260122|176904|49.99|Monthly Membership
+20260125|219468|18.00|Locker Rental
+20260128|253817|5.50|Bottled Water
+20260201|298145|49.99|Monthly Membership
+20260204|342670|14.25|Pre-Workout Supplement
+20260207|387912|30.00|Gym Towel & Gear Pack
+20260210|419583|49.99|Monthly Membership
+20260212|461209|9.50|Protein Bar Box
+20260215|508734|65.00|Personal Training Session
+20260218|552961|49.99|Monthly Membership
+20260220|594128|12.50|Protein Shake
+20260223|637805|22.00|Gym Bag
+20260226|681492|49.99|Monthly Membership
+20260301|729316|49.99|Monthly Membership
+20260303|774058|15.00|Day Pass Guest
+20260306|819623|49.99|Monthly Membership
+20260309|865410|11.00|Energy Drink
+20260312|942785|65.00|Personal Training Session
+20260315|104782|7.25|Protein Bar
+20260318|138519|49.99|Monthly Membership
+20260321|145013|18.00|Locker Rental
+20260324|153987|10.50|Smoothie
+20260327|169574|49.99|Monthly Membership
+20260330|172405|12.50|Protein Shake
+20260402|176904|16.00|Lifting Straps
+20260405|219468|49.99|Monthly Membership
+20260408|253817|65.00|Personal Training Session
+20260411|298145|8.75|Electrolyte Drink
+20260414|342670|49.99|Monthly Membership
+20260417|387912|14.25|Pre-Workout Supplement
+20260420|419583|20.00|Yoga Class Add-On
+20260423|461209|49.99|Monthly Membership
+20260426|508734|5.50|Bottled Water
+20260429|552961|12.50|Protein Shake
+20260502|594128|49.99|Monthly Membership
+20260505|637805|65.00|Personal Training Session
+20260508|681492|9.50|Protein Bar Box
+20260511|729316|15.00|Day Pass Guest
+20260514|819623|11.00|Energy Drink
