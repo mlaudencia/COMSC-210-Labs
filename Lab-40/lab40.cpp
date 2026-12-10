@@ -7,6 +7,8 @@
 
 using namespace std;
 
+const int cinIgnoreLimit = 100000;
+
 struct Transaction{
     int time;
     double amount;
@@ -50,10 +52,65 @@ int main(){
             member.name = name;
             member.daysSinceRenew = daysSinceRenew;
 
-            gymMembers.insert(member);
+            gymMembers[member.id] = member;
            }
     }
 
-    
+    for(const auto& entry: gymMembers){
+        const string& id = entry.first;
+        const GymMember& member = entry.second;
+        cout << "Member ID: " << member.id << endl;
+        cout << "  Name: " << member.name << endl;
+        cout << "  Days since Renewal: " << member.daysSinceRenew << endl;
+    }
 
+    int choice;
+        
+        do {
+            cout << "Gym Memberships Overview Menu:" << endl;
+            cout << "[1] View current memberships" << endl;
+            cout << "[2] View a member's transactions" << endl;
+            cout << "[3] View a member's transactions" << endl;
+            cout << "[2] Add a member" << endl;
+            cout << "[3] Add a transaction" << endl;
+            cout << "[4] Refund a transaction" << endl;
+            cout << "[5] Modify member info" << endl;
+            cout << "[0] Exit" << endl;
+            cout << "Enter your choice: ";
+            cin >> choice;
+            cout << endl;
+
+            if(cin.fail()){
+                cout << "Invalid choice, please pick a choice from the display.\n\n";
+                cin.clear();
+                cin.ignore(cinIgnoreLimit, '\n');
+                choice = -1;
+                continue;
+            }
+
+            switch (choice) {
+                case 1:
+                    
+                    break;
+                case 2:
+                    
+                    break;
+                case 3:
+                    
+                    break;
+                case 4:
+                    
+                    break;
+                case 5:
+                    
+                    break;
+                case 0:
+                    cout << "Exiting program. Goodbye!" << endl;
+                    break;
+                default:
+                    cout << "Invalid choice. Please try again.\n" << endl;
+            }
+        } while (choice != 0);
+
+        return 0;
 }
