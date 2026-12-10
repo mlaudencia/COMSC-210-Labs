@@ -50,10 +50,6 @@ int main(){
     string dsr;
     string line;
     while(getline(inFile, line)){
-        if(line.empty()){
-            continue;
-        }
-
         istringstream iss(line);
         if(getline(iss, name, '|') && getline(iss, id, '|') && 
            getline(iss, dsr, '|')){
@@ -68,7 +64,7 @@ int main(){
     }
 
     ifstream inFile1("transactionsList.txt");
-    if(!inFile){
+    if(!inFile1){
         cout << "Could not open file for reading, please make sure that the ";
         cout << "name of the file is correct, and rerun the program.\n";
         return 1;
@@ -79,20 +75,21 @@ int main(){
     string item;
     string lineT;
     while(getline(inFile1, lineT)){
-        if(lineT.empty()){
-            continue;
-        }
-
         istringstream issT(lineT);
         if(getline(issT, date, '|') && getline(issT, idT, '|') && 
            getline(issT, amt, '|') && getline(issT, item, '|')){
-            double daysSinceRenew = stoi(dsr);
+            double amountPaid = stod(amt);
+            int dateOfTransaction = stoi(date);
             Transaction transaction;
-            tra.id = id;
-            member.name = name;
-            member.daysSinceRenew = daysSinceRenew;
+            transaction.date = dateOfTransaction;
+            transaction.id = idT;
+            transaction.amount = amountPaid;
+            transaction.item = item;
 
-            gymMembers[member.id] = member;
+            auto it  = gymMembers.find(transaction.id);
+            if(it != gymMembers.end()){
+                it->second.transactions.push_back(transaction);
+            }
            }
     }
 
