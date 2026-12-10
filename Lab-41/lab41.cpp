@@ -67,6 +67,35 @@ int main(){
            }
     }
 
+    ifstream inFile1("transactionsList.txt");
+    if(!inFile){
+        cout << "Could not open file for reading, please make sure that the ";
+        cout << "name of the file is correct, and rerun the program.\n";
+        return 1;
+    }
+    string date;
+    string idT;
+    string amt;
+    string item;
+    string lineT;
+    while(getline(inFile1, lineT)){
+        if(lineT.empty()){
+            continue;
+        }
+
+        istringstream issT(lineT);
+        if(getline(issT, date, '|') && getline(issT, idT, '|') && 
+           getline(issT, amt, '|') && getline(issT, item, '|')){
+            double daysSinceRenew = stoi(dsr);
+            Transaction transaction;
+            tra.id = id;
+            member.name = name;
+            member.daysSinceRenew = daysSinceRenew;
+
+            gymMembers[member.id] = member;
+           }
+    }
+
     int choice;
         
         do {
