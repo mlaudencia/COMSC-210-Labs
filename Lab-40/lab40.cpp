@@ -2,6 +2,8 @@
 #include <map>
 #include <vector>
 #include <fstream>
+#include <string>
+#include <sstream>
 
 using namespace std;
 
@@ -21,6 +23,8 @@ struct GymMember{
 
 int main(){
 
+    map<string, GymMember> gymMembers;
+
     ifstream inFile("gymMemberList.txt");
     if(!inFile){
         cout << "Could not open file for reading, please make sure that the ";
@@ -30,12 +34,26 @@ int main(){
 
     string name;
     string id;
-    int daysSinceRenew;
+    string dsr;
     string line;
     while(getline(inFile, line)){
+        if(line.empty()){
+            continue;
+        }
 
+        istringstream iss(line);
+        if(getline(iss, name, '|') && getline(iss, id, '|') && 
+           getline(iss, dsr, '|')){
+            int daysSinceRenew = stoi(dsr);
+            GymMember member;
+            member.id = id;
+            member.name = name;
+            member.daysSinceRenew = daysSinceRenew;
+
+            gymMembers.insert(member);
+           }
     }
 
-    map<string, GymMember> gymMembers;
+    
 
 }
