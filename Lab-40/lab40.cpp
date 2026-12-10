@@ -9,6 +9,8 @@ using namespace std;
 
 const int cinIgnoreLimit = 100000;
 
+void displayMemberships(map<string, GymMember> gM);
+
 struct Transaction{
     int time;
     double amount;
@@ -56,25 +58,18 @@ int main(){
            }
     }
 
-    for(const auto& entry: gymMembers){
-        const string& id = entry.first;
-        const GymMember& member = entry.second;
-        cout << "Member ID: " << member.id << endl;
-        cout << "  Name: " << member.name << endl;
-        cout << "  Days since Renewal: " << member.daysSinceRenew << endl;
-    }
-
     int choice;
         
         do {
             cout << "Gym Memberships Overview Menu:" << endl;
             cout << "[1] View current memberships" << endl;
             cout << "[2] View a member's transactions" << endl;
-            cout << "[3] View a member's transactions" << endl;
-            cout << "[2] Add a member" << endl;
-            cout << "[3] Add a transaction" << endl;
-            cout << "[4] Refund a transaction" << endl;
-            cout << "[5] Modify member info" << endl;
+            cout << "[3] View all member transactions" << endl;
+            cout << "[4] View overdue membership renewals" << endl;
+            cout << "[5] Add a member" << endl;
+            cout << "[6] Add a transaction" << endl;
+            cout << "[7] Refund a transaction" << endl;
+            cout << "[8] Modify member info" << endl;
             cout << "[0] Exit" << endl;
             cout << "Enter your choice: ";
             cin >> choice;
@@ -90,7 +85,7 @@ int main(){
 
             switch (choice) {
                 case 1:
-                    
+                    displayMemberships(gymMembers);
                     break;
                 case 2:
                     
@@ -104,6 +99,15 @@ int main(){
                 case 5:
                     
                     break;
+                case 6:
+                    
+                    break;
+                case 7:
+                    
+                    break;
+                case 8:
+                    
+                    break;
                 case 0:
                     cout << "Exiting program. Goodbye!" << endl;
                     break;
@@ -113,4 +117,15 @@ int main(){
         } while (choice != 0);
 
         return 0;
+}
+
+void displayMemberships(map<string, GymMember> gM){
+    for(const auto& entry: gM){
+       const string& id = entry.first;
+        const GymMember& member = entry.second;
+        cout << "Member ID: " << member.id << endl;
+        cout << " > Name: " << member.name << endl;
+        cout << " > Days since Renewal: " << member.daysSinceRenew << endl;
+        cout << " > Number of Transactions: " << member.transactions.size() << endl;
+    } 
 }
