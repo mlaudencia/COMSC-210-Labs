@@ -9,15 +9,6 @@ using namespace std;
 
 const int cinIgnoreLimit = 100000;
 
-void displayMemberships(map<string, GymMember> gM);
-void displayMemberTransactions(map<string, GymMember> gM);
-void displayAllTransactions(map<string, GymMember> gM);
-void displayOverdueRenewals(map<string, GymMember> gM);
-void addGymMember(map<string, GymMember> gM);
-void addTransaction(map<string, GymMember> gM);
-void refundTransaction(map<string, GymMember> gM);
-void modifyMemberInfo(map<string, GymMember> gM);
-
 struct Transaction{
     int time;
     double amount;
@@ -31,6 +22,17 @@ struct GymMember{
     string id;
     vector<Transaction> transactions;
 };
+
+void displayMemberships(map<string, GymMember> gM);
+void displayMemberTransactions(map<string, GymMember> gM);
+void displayAllTransactions(map<string, GymMember> gM);
+void displayOverdueRenewals(map<string, GymMember> gM);
+void searchGymMember(map<string, GymMember> gM);
+void addGymMember(map<string, GymMember>& gM);
+void removeGymMember(map<string, GymMember>& gM);
+void addTransaction(map<string, GymMember>& gM);
+void refundTransaction(map<string, GymMember>& gM);
+void modifyMemberInfo(map<string, GymMember>& gM);
 
 int main(){
 
@@ -73,10 +75,12 @@ int main(){
             cout << "[2] View a member's transactions" << endl;
             cout << "[3] View all member transactions" << endl;
             cout << "[4] View overdue membership renewals" << endl;
-            cout << "[5] Add a member" << endl;
-            cout << "[6] Add a transaction" << endl;
-            cout << "[7] Refund a transaction" << endl;
-            cout << "[8] Modify member info" << endl;
+            cout << "[5] Search for a membership" << endl;
+            cout << "[6] Add a membership" << endl;
+            cout << "[7] Remove a membership" << endl;
+            cout << "[8] Add a transaction" << endl;
+            cout << "[9] Refund a transaction" << endl;
+            cout << "[10] Modify member info" << endl;
             cout << "[0] Exit" << endl;
             cout << "Enter your choice: ";
             cin >> choice;
@@ -104,15 +108,21 @@ int main(){
                     displayOverdueRenewals(gymMembers);
                     break;
                 case 5:
-                    addGymMember(gymMembers);
+                    searchGymMember(gymMembers);
                     break;
                 case 6:
-                    addTransaction(gymMembers);
+                    addGymMember(gymMembers);
                     break;
                 case 7:
-                    refundTransaction(gymMembers);
+                    removeGymMember(gymMembers);
                     break;
                 case 8:
+                    addTransaction(gymMembers);
+                    break;
+                case 9:
+                    refundTransaction(gymMembers);
+                    break;
+                case 10:
                     modifyMemberInfo(gymMembers);
                     break;
                 case 0:
@@ -128,13 +138,14 @@ int main(){
 
 void displayMemberships(map<string, GymMember> gM){
     for(const auto& entry: gM){
-       const string& id = entry.first;
+        const string& id = entry.first;
         const GymMember& member = entry.second;
-        cout << "Member ID: " << member.id << endl;
+        cout << "Member ID: " << id << endl;
         cout << " > Name: " << member.name << endl;
         cout << " > Days since Renewal: " << member.daysSinceRenew << endl;
         cout << " > Number of Transactions: " << member.transactions.size() << endl;
     } 
+    cout << endl;
 }
 
 void displayMemberTransactions(map<string, GymMember> gM){
@@ -146,15 +157,21 @@ void displayAllTransactions(map<string, GymMember> gM){
 void displayOverdueRenewals(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
 }
-void addGymMember(map<string, GymMember> gM){
+void searchGymMember(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
 }
-void addTransaction(map<string, GymMember> gM){
+void addGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
-void refundTransaction(map<string, GymMember> gM){
+void removeGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
-void modifyMemberInfo(map<string, GymMember> gM){
+void addTransaction(map<string, GymMember>& gM){
+    cout << "Coming soon..." << endl;
+}
+void refundTransaction(map<string, GymMember>& gM){
+    cout << "Coming soon..." << endl;
+}
+void modifyMemberInfo(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
