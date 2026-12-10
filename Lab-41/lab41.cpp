@@ -175,7 +175,23 @@ void displayMemberships(map<string, GymMember> gM){
 }
 
 void displayMemberTransactions(map<string, GymMember> gM){
-    cout << "Coming soon..." << endl;
+    string search;
+    int choice;
+    cout << "Who would you like to view the transactions of?" << endl;
+    cout << "To search by ID, enter 1, and by full name, enter 2: ";
+    while(!(cin >> choice) || (choice != 1 && choice != 2)){
+        if(cin.fail()){
+            cout << "Invalid choice, please pick either 1; by ID, or 2; by name:";
+            cin.clear();
+            cin.ignore(cinIgnoreLimit, '\n');
+        }   
+    }
+    if(choice == 1){
+        string id;
+        cout << "Please enter the ID of the member you'd like to view the ";
+        cout << "transactions of: ";
+        cin >> id;
+    }
 }
 void displayAllTransactions(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
