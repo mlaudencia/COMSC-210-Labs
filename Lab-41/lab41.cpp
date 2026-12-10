@@ -10,9 +10,9 @@ using namespace std;
 const int cinIgnoreLimit = 100000;
 
 struct Transaction{
-    int time;
+    string item;
     double amount;
-    string date;
+    int date;
     string id;
 };
 
