@@ -187,10 +187,21 @@ void displayMemberTransactions(map<string, GymMember> gM){
         }   
     }
     if(choice == 1){
-        string id;
         cout << "Please enter the ID of the member you'd like to view the ";
         cout << "transactions of: ";
-        cin >> id;
+        cin >> search;
+        while(gM.find(search) == gM.end()){
+            cout << "ID not found, please enter a valid member's ID: ";
+            cin >> search;
+        }
+        const GymMember& view = gM.at(search);
+        cout << "Member Name: " << view.name << " | ID: " << view.id << endl;
+        cout << view.name << "'s Transactions: " << endl;
+        for(const auto& t: view.transactions){
+            cout << "Date: " << t.date << " Amount: " << t.amount;
+            cout << " Item: " << t.item << endl;
+        }
+        cout << "- End of Transactions List -" << endl;
     }
 }
 void displayAllTransactions(map<string, GymMember> gM){
