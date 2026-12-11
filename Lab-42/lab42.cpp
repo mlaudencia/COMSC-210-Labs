@@ -327,7 +327,7 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
             cout << "ID not found, please enter a valid member's ID: ";
             cin >> search;
         }
-        const GymMember& found = gM.at(search);
+        GymMember& found = gM.at(search);
         cout << "How much did this member pay?: ";
         while(!(cin >> amount)){
             if(cin.fail()){
@@ -337,6 +337,16 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
             cout << "Invalid input, please enter a valid amount of money paid: ";
         }
         cout << "What did this member pay for?: ";
+        bool good = false;
+        cin.ignore(cinIgnoreLimit, '\n');
+        while(!good){
+            getline(cin, item);
+            if(!item.empty()){
+                good = true;
+                break;
+            }
+            cout << "Invalid input, please enter the name of a valid item: ";
+        }
         
     }
     else{
