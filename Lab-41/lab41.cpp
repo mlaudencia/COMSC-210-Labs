@@ -246,13 +246,45 @@ void displayMemberTransactions(const map<string, GymMember>& gM){
     cout << endl;
 }
 void displayAllTransactions(const vector<Transaction>& aT){
-    for()
+    cout << "List of All Gym Transactions (sorted by date):" << endl;
+    for(const auto& t: aT){
+        cout << "Date: " << t.date << " ID: " << t.id << " Amount: " << t.amount;
+        cout << " Item: " << t.item << endl;
+    }
+    cout << "- End of Transactions List -" << endl << endl;
 }
 void displayOverdueRenewals(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
 }
 void searchGymMember(map<string, GymMember> gM){
-    cout << "Coming soon..." << endl;
+    int choice;
+    string search;
+    bool found = false;
+    cout << "What is the name of the member you are searching for?: " << endl;
+    cin.ignore(cinIgnoreLimit, '\n');
+    while(!found){
+        getline(cin, search);
+            
+        for(const auto& pair: gM){
+            if(pair.second.name == search){
+                const GymMember& member = pair.second;
+                cout << "Member Name: " << member.name << " | ID: ";
+                cout << member.id << endl << endl;
+                cout << member.name << "'s Transactions: " << endl;
+                for(const auto& t: member.transactions){
+                    cout << "Date: " << t.date << " Amount: " << t.amount;
+                    cout << " Item: " << t.item << endl;
+                }
+                cout << "- End of Transactions List -" << endl;
+                found = true;
+                break;
+            }
+        }
+
+        if(!found){
+            cout << "Member not found, please enter a valid member's name: ";
+        }
+    }
 }
 void addGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
