@@ -203,6 +203,35 @@ void displayMemberTransactions(map<string, GymMember> gM){
         }
         cout << "- End of Transactions List -" << endl;
     }
+    else{
+        bool found = false;
+        cout << "Please enter the full name of the member you'd like to view ";
+        cout << "the transactions of: ";
+        while(!found){
+            getline(cin, search);
+            
+            for(const auto& pair: gM){
+                if(pair.second.name == search){
+                    GymMember member = pair.second;
+                    cout << "Member Name: " << member.name << " | ID: ";
+                    cout << member.id << endl;
+                    cout << member.name << "'s Transactions: " << endl;
+                    for(const auto& t: member.transactions){
+                        cout << "Date: " << t.date << " Amount: " << t.amount;
+                        cout << " Item: " << t.item << endl;
+                    }
+                    cout << "- End of Transactions List -" << endl;
+                    found = true;
+                    break;
+                }
+            }
+
+            if(!found){
+                cout << "Member not found, please enter a valid member's name: ";
+            }
+        }
+    }
+    cout << endl;
 }
 void displayAllTransactions(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
