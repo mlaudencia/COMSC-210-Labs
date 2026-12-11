@@ -307,8 +307,69 @@ void removeGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
+    int choice;
+    string search;
+    double amount;
+    string item;
     cout << "Would you like to identify the member making the transaction ";
     cout << "with their ID or name? Type 1 for ID, 2 for name: ";
+    while(!(cin >> choice) || (choice != 1 && choice != 2)){
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(cinIgnoreLimit, '\n');
+        }
+        cout << "Invalid choice, please pick either 1; by ID, or 2; by name:";   
+    }
+    if(choice == 1){
+        cout << "Please enter the ID of the member making the transaction: ";
+        cin >> search;
+        while(gM.find(search) == gM.end()){
+            cout << "ID not found, please enter a valid member's ID: ";
+            cin >> search;
+        }
+        const GymMember& found = gM.at(search);
+        cout << "How much did this member pay?: ";
+        while(!(cin >> amount)){
+            if(cin.fail()){
+                cin.clear();
+                cin.ignore(cinIgnoreLimit, '\n');
+            }
+            cout << "Invalid input, please enter a valid amount of money paid: ";
+        }
+        cout << "What did this member pay for?: ";
+        
+    }
+    else{
+        bool found = false;
+        cout << "Please enter the full name of the member you'd like to view ";
+        cout << "the transactions of: ";
+        cin.ignore(cinIgnoreLimit, '\n');
+        while(!found){
+            getline(cin, search);
+            
+            for(const auto& pair: gM){
+                if(pair.second.name == search){
+                    const GymMember& member = pair.second;
+                    cout << "Member Name: " << member.name << " | ID: ";
+                    cout << member.id << endl << endl;
+                    cout << member.name << "'s Transactions: " << endl;
+                    for(const auto& t: member.transactions){
+                        cout << "Date: " << t.date << " Amount: " << t.amount;
+                        cout << " Item: " << t.item << endl;
+                    }
+                    cout << "- End of Transactions List -" << endl;
+                    found = true;
+                    break;
+                }
+            }
+
+            if(!found){
+                cout << "Member not found, please enter a valid member's name: ";
+            }
+        }
+    }
+    cout << endl;
+    
 }
 void refundTransaction(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
