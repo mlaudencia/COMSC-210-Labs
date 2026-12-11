@@ -264,7 +264,18 @@ void displayOverdueRenewals(map<string, GymMember> gM){
         }
     }
 
-    if(pq.empty()){}
+    if(pq.empty()){
+        cout << "There are no overdue membership renewals." << endl << endl;
+        return;
+    }
+
+    cout << "Members with Overdue Renewals (30+ days since renewal):" << endl;
+    while(!pq.empty()){
+        cout << "  Member: " << pq.top().second;
+        cout << "  Days Since Renewal: " << pq.top().first << endl;
+        pq.pop();
+    }
+    cout << endl;
 }
 void searchGymMember(const map<string, GymMember>& gM){
     string search;
