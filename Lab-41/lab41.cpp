@@ -6,10 +6,12 @@
 #include <string>
 #include <sstream>
 #include <algorithm>
+#include <queue>
 
 using namespace std;
 
 const int cinIgnoreLimit = 100000;
+const int renewalDayCutoff = 30;
 
 struct Transaction{
     string item;
@@ -29,7 +31,7 @@ void displayMemberships(map<string, GymMember> gM);
 void displayMemberTransactions(const map<string, GymMember>& gM);
 void displayAllTransactions(const vector<Transaction>& aT);
 void displayOverdueRenewals(map<string, GymMember> gM);
-void searchGymMember(map<string, GymMember> gM);
+void searchGymMember(const map<string, GymMember>& gM);
 void addGymMember(map<string, GymMember>& gM);
 void removeGymMember(map<string, GymMember>& gM);
 void addTransaction(map<string, GymMember>& gM);
@@ -254,38 +256,39 @@ void displayAllTransactions(const vector<Transaction>& aT){
     cout << "- End of Transactions List -" << endl << endl;
 }
 void displayOverdueRenewals(map<string, GymMember> gM){
-    cout << "Coming soon..." << endl;
-}
-void searchGymMember(map<string, GymMember> gM){
-    int choice;
-    string search;
-    bool found = false;
-    cout << "What is the name of the member you are searching for?: " << endl;
-    cin.ignore(cinIgnoreLimit, '\n');
-    while(!found){
-        getline(cin, search);
-            
-        for(const auto& pair: gM){
-            if(pair.second.name == search){
-                const GymMember& member = pair.second;
-                cout << "Member Name: " << member.name << " | ID: ";
-                cout << member.id << endl << endl;
-                cout << member.name << "'s Transactions: " << endl;
-                for(const auto& t: member.transactions){
-                    cout << "Date: " << t.date << " Amount: " << t.amount;
-                    cout << " Item: " << t.item << endl;
-                }
-                cout << "- End of Transactions List -" << endl;
-                found = true;
-                break;
-            }
-        }
+    priority_queue<pair<int, string>> pq;
 
-        if(!found){
-            cout << "Member not found, please enter a valid member's name: ";
+    for(const auto& m: gM){
+        if(m.second.daysSinceRenew >= renewalDayCutoff){
+            pq.push({m.second.daysSinceRenew, m.second.name});
         }
     }
+
+    if(pq.empty()){}
 }
+void searchGymMember(const map<string, GymMember>& gM){
+    string search;
+    cout << "What is the name of the member you are searching for?: ";
+    cin.ignore(cinIgnoreLimit, '\n');
+    getline(cin, search);    
+    for(const auto& pair: gM){
+        if(pair.second.name == search){
+            const GymMember& member = pair.second;
+            cout << endl;
+            cout << "Member Name: " << member.name << " | ID: ";
+            cout << member.id << endl;
+            cout << member.name << "'s Transactions: " << endl;
+            for(const auto& t: member.transactions){
+                cout << "Date: " << t.date << " Amount: " << t.amount;
+                cout << " Item: " << t.item << endl;
+            }
+            cout << "- End of Transactions List -" << endl << endl;
+            return;
+        }
+    }
+    cout << "A member with that name was not found in our database." << endl << endl;
+}
+
 void addGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
