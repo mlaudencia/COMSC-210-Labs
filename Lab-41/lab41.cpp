@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include <algorithm>
 
 using namespace std;
 
@@ -26,7 +27,7 @@ struct GymMember{
 
 void displayMemberships(map<string, GymMember> gM);
 void displayMemberTransactions(const map<string, GymMember>& gM);
-void displayAllTransactions(map<string, GymMember> gM);
+void displayAllTransactions(const vector<Transaction>& aT);
 void displayOverdueRenewals(map<string, GymMember> gM);
 void searchGymMember(map<string, GymMember> gM);
 void addGymMember(map<string, GymMember>& gM);
@@ -39,6 +40,7 @@ int main(){
 
     cout << fixed << setprecision(2);
     map<string, GymMember> gymMembers;
+    vector<Transaction> gymTransactions;
 
     ifstream inFile("gymMemberList.txt");
     if(!inFile){
@@ -88,12 +90,19 @@ int main(){
             transaction.amount = amountPaid;
             transaction.item = item;
 
+            gymTransactions.push_back(transaction);
+
             auto it  = gymMembers.find(transaction.id);
             if(it != gymMembers.end()){
                 it->second.transactions.push_back(transaction);
             }
            }
     }
+
+    sort(gymTransactions.begin(), gymTransactions.end(), 
+        [](const Transaction& a, const Transaction&b){
+            return a.date < b.date;
+    });
 
     int choice;
         
@@ -130,7 +139,7 @@ int main(){
                     displayMemberTransactions(gymMembers);
                     break;
                 case 3:
-                    displayAllTransactions(gymMembers);
+                    displayAllTransactions(gymTransactions);
                     break;
                 case 4:
                     displayOverdueRenewals(gymMembers);
@@ -236,8 +245,8 @@ void displayMemberTransactions(const map<string, GymMember>& gM){
     }
     cout << endl;
 }
-void displayAllTransactions(map<string, GymMember> gM){
-    cout << "Coming soon..." << endl;
+void displayAllTransactions(const vector<Transaction>& aT){
+    for()
 }
 void displayOverdueRenewals(map<string, GymMember> gM){
     cout << "Coming soon..." << endl;
