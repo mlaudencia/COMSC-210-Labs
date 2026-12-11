@@ -12,6 +12,7 @@ using namespace std;
 
 const int cinIgnoreLimit = 100000;
 const int renewalDayCutoff = 30;
+const int currentDate = 202605015;
 
 struct Transaction{
     string item;
@@ -327,7 +328,7 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
             cout << "ID not found, please enter a valid member's ID: ";
             cin >> search;
         }
-        GymMember& found = gM.at(search);
+        GymMember& exist = gM.at(search);
         cout << "How much did this member pay?: ";
         while(!(cin >> amount)){
             if(cin.fail()){
@@ -343,31 +344,32 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
             getline(cin, item);
             if(!item.empty()){
                 good = true;
-                break;
             }
-            cout << "Invalid input, please enter the name of a valid item: ";
+            else{
+                cout << "Invalid input, please enter the name of a valid item: ";
+            }
         }
-        
+        Transaction latest;
+        latest.amount = amount;
+        latest.date = currentDate;
+        latest.id = exist.id;
+        latest.item = item;
+        exist.transactions.push_back(latest);
+        t.push_back(latest);
+        cout << "Transaction has been completed.";
+        cout << "Date: " << latest.date << " ID: " << latest.id << " Amount: ";
+        cout << latest.amount << " Item: " << latest.item << endl << endl;
     }
     else{
         bool found = false;
-        cout << "Please enter the full name of the member you'd like to view ";
-        cout << "the transactions of: ";
+        cout << "Please enter the full name of the member making the transaction ";
         cin.ignore(cinIgnoreLimit, '\n');
         while(!found){
             getline(cin, search);
             
             for(const auto& pair: gM){
                 if(pair.second.name == search){
-                    const GymMember& member = pair.second;
-                    cout << "Member Name: " << member.name << " | ID: ";
-                    cout << member.id << endl << endl;
-                    cout << member.name << "'s Transactions: " << endl;
-                    for(const auto& t: member.transactions){
-                        cout << "Date: " << t.date << " Amount: " << t.amount;
-                        cout << " Item: " << t.item << endl;
-                    }
-                    cout << "- End of Transactions List -" << endl;
+                    GymMember& exist = gM.at(search);
                     found = true;
                     break;
                 }
@@ -377,6 +379,37 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
                 cout << "Member not found, please enter a valid member's name: ";
             }
         }
+        cout << "How much did this member pay?: ";
+        while(!(cin >> amount)){
+            if(cin.fail()){
+                cin.clear();
+                cin.ignore(cinIgnoreLimit, '\n');
+            }
+            cout << "Invalid input, please enter a valid amount of money paid: ";
+        }
+        cout << "What did this member pay for?: ";
+        bool good = false;
+        cin.ignore(cinIgnoreLimit, '\n');
+        while(!good){
+            getline(cin, item);
+            if(!item.empty()){
+                good = true;
+            }
+            else{
+                cout << "Invalid input, please enter the name of a valid item: ";
+            }
+        }
+        Transaction latest;
+        latest.amount = amount;
+        latest.date = currentDate;
+        latest.id = exist.id;
+        latest.item = item;
+        exist.transactions.push_back(latest);
+        t.push_back(latest);
+        cout << "Transaction has been completed.";
+        cout << "Date: " << latest.date << " ID: " << latest.id << " Amount: ";
+        cout << latest.amount << " Item: " << latest.item << endl << endl;
+
     }
     cout << endl;
     
