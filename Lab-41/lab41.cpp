@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <map>
 #include <vector>
 #include <fstream>
@@ -24,7 +25,7 @@ struct GymMember{
 };
 
 void displayMemberships(map<string, GymMember> gM);
-void displayMemberTransactions(map<string, GymMember> gM);
+void displayMemberTransactions(const map<string, GymMember>& gM);
 void displayAllTransactions(map<string, GymMember> gM);
 void displayOverdueRenewals(map<string, GymMember> gM);
 void searchGymMember(map<string, GymMember> gM);
@@ -36,6 +37,7 @@ void modifyMemberInfo(map<string, GymMember>& gM);
 
 int main(){
 
+    cout << fixed << setprecision(2);
     map<string, GymMember> gymMembers;
 
     ifstream inFile("gymMemberList.txt");
@@ -174,17 +176,17 @@ void displayMemberships(map<string, GymMember> gM){
     cout << endl;
 }
 
-void displayMemberTransactions(map<string, GymMember> gM){
+void displayMemberTransactions(const map<string, GymMember>& gM){
     string search;
     int choice;
     cout << "Who would you like to view the transactions of?" << endl;
     cout << "To search by ID, enter 1, and by full name, enter 2: ";
     while(!(cin >> choice) || (choice != 1 && choice != 2)){
         if(cin.fail()){
-            cout << "Invalid choice, please pick either 1; by ID, or 2; by name:";
             cin.clear();
             cin.ignore(cinIgnoreLimit, '\n');
-        }   
+        }
+        cout << "Invalid choice, please pick either 1; by ID, or 2; by name:";   
     }
     if(choice == 1){
         cout << "Please enter the ID of the member you'd like to view the ";
@@ -196,7 +198,7 @@ void displayMemberTransactions(map<string, GymMember> gM){
         }
         const GymMember& view = gM.at(search);
         cout << "Member Name: " << view.name << " | ID: " << view.id << endl;
-        cout << view.name << "'s Transactions: " << endl;
+        cout << endl << view.name << "'s Transactions: " << endl;
         for(const auto& t: view.transactions){
             cout << "Date: " << t.date << " Amount: " << t.amount;
             cout << " Item: " << t.item << endl;
@@ -207,14 +209,15 @@ void displayMemberTransactions(map<string, GymMember> gM){
         bool found = false;
         cout << "Please enter the full name of the member you'd like to view ";
         cout << "the transactions of: ";
+        cin.ignore(cinIgnoreLimit, '\n');
         while(!found){
             getline(cin, search);
             
             for(const auto& pair: gM){
                 if(pair.second.name == search){
-                    GymMember member = pair.second;
+                    const GymMember& member = pair.second;
                     cout << "Member Name: " << member.name << " | ID: ";
-                    cout << member.id << endl;
+                    cout << member.id << endl << endl;
                     cout << member.name << "'s Transactions: " << endl;
                     for(const auto& t: member.transactions){
                         cout << "Date: " << t.date << " Amount: " << t.amount;
