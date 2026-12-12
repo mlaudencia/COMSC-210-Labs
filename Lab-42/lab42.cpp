@@ -16,9 +16,13 @@ const int renewalDayCutoff = 30;
 const int currentDate = 202605015;
 const int minId = 100000;
 const int maxId = 999999;
-const int memberShipCost = 49.99;
+const double memberShipCost = 49.99;
 const int queueMin = 5;
 const int queueMax = 10;
+const double massageCost = 24.99;
+const double pMassageCost = 39.99;
+const double dMassageCost = 49.99;
+const int massageNum = 3;
 
 struct Transaction{
     string item;
@@ -45,6 +49,7 @@ void removeGymMember(map<string, GymMember>& gM);
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
 void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
 void modifyMemberName(map<string, GymMember>& gM);
+void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, queue<GymMember>& q);
 
 int main(){
 
@@ -135,12 +140,13 @@ int main(){
             cout << "[2] View a member's transactions" << endl;
             cout << "[3] View all member transactions" << endl;
             cout << "[4] View overdue membership renewals" << endl;
-            cout << "[5] Search for a membership" << endl;
-            cout << "[6] Add a membership" << endl;
-            cout << "[7] Remove a membership" << endl;
-            cout << "[8] Add a transaction" << endl;
-            cout << "[9] Refund a transaction" << endl;
-            cout << "[10] Modify member info" << endl;
+            cout << "[5] View massage queue" << endl;
+            cout << "[6] Search for a membership" << endl;
+            cout << "[7] Add a membership" << endl;
+            cout << "[8] Remove a membership" << endl;
+            cout << "[9] Add a transaction" << endl;
+            cout << "[10] Refund a transaction" << endl;
+            cout << "[11] Modify member info" << endl;
             cout << "[0] Exit" << endl;
             cout << "Enter your choice: ";
             cin >> choice;
@@ -168,21 +174,24 @@ int main(){
                     displayOverdueRenewals(gymMembers);
                     break;
                 case 5:
-                    searchGymMember(gymMembers);
+                    displayMassageQueue(massageQueue);
                     break;
                 case 6:
-                    addGymMember(gymMembers, gymTransactions);
+                    searchGymMember(gymMembers);
                     break;
                 case 7:
-                    removeGymMember(gymMembers);
+                    addGymMember(gymMembers, gymTransactions);
                     break;
                 case 8:
-                    addTransaction(gymMembers, gymTransactions);
+                    removeGymMember(gymMembers);
                     break;
                 case 9:
-                    refundTransaction(gymMembers, gymTransactions);
+                    addTransaction(gymMembers, gymTransactions);
                     break;
                 case 10:
+                    refundTransaction(gymMembers, gymTransactions);
+                    break;
+                case 11:
                     modifyMemberName(gymMembers);
                     break;
                 case 0:
@@ -607,6 +616,10 @@ void modifyMemberName(map<string, GymMember>& gM){
 void displayMassageQueue(const queue<GymMember>& q){
     queue<GymMember> copy;
     copy = q;
+    if(copy.empty()){
+        cout << "The massage queue is empty." << endl << endl;
+        return;
+    }
     cout << "Massage Queue from front to back: " << endl;
     while(!copy.empty()){
         cout << "  " << copy.front().name << endl;
@@ -614,3 +627,55 @@ void displayMassageQueue(const queue<GymMember>& q){
     }
     cout << "- End of Massage Queue-" << endl << endl;
 }
+
+void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, queue<GymMember>& q){
+    if(q.empty()){
+        cout << "The massage queue is empty." << endl << endl;
+        return;
+    }
+    else{
+        GymMember front = q.front();
+        Transaction massage;
+        q.pop();
+        auto it = gM.find(front.id);
+        if(it == gM.end()){
+            cout << front.name << " was not found to be a gym member, and ";
+            cout << "was kicked out of the queue." << endl << endl;
+            return;
+        }
+        else{
+            int chance = rand() % massageNum;
+            if(chance == 0){
+                massage.amount = massageCost;
+                massage.date = currentDate;
+                massage.id = front.id;
+                massage.item = "Massage";
+                it->second.transactions.push_back(massage);
+                t.push_back(massage);
+                cout << front.name << " paid " << massageCost << " and ";
+                cout << "received a massage." << endl << endl;
+            }
+            else if(chance == 1){
+                massage.amount = pMassageCost;
+                massage.date = currentDate;
+                massage.id = front.id;
+                massage.item = "Premium Massage";
+                it->second.transactions.push_back(massage);
+                t.push_back(massage);
+                cout << front.name << " paid " << pMassageCost << " and ";
+                cout << "received a premium massage." << endl << endl;
+            }
+            else{
+                massage.amount = dMassageCost;
+                massage.date = currentDate;
+                massage.id = front.id;
+                massage.item = "Deluxe Ultra Massage";
+                it->second.transactions.push_back(massage);
+                t.push_back(massage);
+                cout << front.name << " paid " << dMassageCost << " and ";
+                cout << "received a deluxe ultra massage." << endl << endl;
+            }
+            
+        }
+        }
+    }
