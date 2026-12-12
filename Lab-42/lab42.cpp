@@ -7,13 +7,14 @@
 #include <sstream>
 #include <algorithm>
 #include <cstdlib>
+#include <ctime>
 #include <queue>
 
 using namespace std;
 
 const int cinIgnoreLimit = 100000;
 const int renewalDayCutoff = 30;
-const int currentDate = 202605015;
+const int currentDate = 20260515;
 const int minId = 100000;
 const int maxId = 999999;
 const double memberShipCost = 49.99;
@@ -119,6 +120,9 @@ int main(){
 
     int numQueue = rand() % (queueMax - queueMin + 1) + queueMin;
     for(int i = 0; i < numQueue; i++){
+        if(gymMembers.empty()){
+            break;
+        }
         GymMember person;
         int pick = rand() % gymMembers.size();
         auto it  = gymMembers.begin();
@@ -147,6 +151,7 @@ int main(){
             cout << "[9] Add a transaction" << endl;
             cout << "[10] Refund a transaction" << endl;
             cout << "[11] Modify member info" << endl;
+            cout << "[12] Massage front in line" << endl;
             cout << "[0] Exit" << endl;
             cout << "Enter your choice: ";
             cin >> choice;
@@ -193,6 +198,9 @@ int main(){
                     break;
                 case 11:
                     modifyMemberName(gymMembers);
+                    break;
+                case 12:
+                    incrementMassageQueue(gymMembers, gymTransactions, massageQueue);
                     break;
                 case 0:
                     cout << "Exiting program. Goodbye!" << endl;
@@ -645,10 +653,10 @@ void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, q
         }
         else{
             int chance = rand() % massageNum;
+            massage.date = currentDate;
+            massage.id = front.id;
             if(chance == 0){
                 massage.amount = massageCost;
-                massage.date = currentDate;
-                massage.id = front.id;
                 massage.item = "Massage";
                 it->second.transactions.push_back(massage);
                 t.push_back(massage);
@@ -657,8 +665,6 @@ void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, q
             }
             else if(chance == 1){
                 massage.amount = pMassageCost;
-                massage.date = currentDate;
-                massage.id = front.id;
                 massage.item = "Premium Massage";
                 it->second.transactions.push_back(massage);
                 t.push_back(massage);
@@ -667,8 +673,6 @@ void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, q
             }
             else{
                 massage.amount = dMassageCost;
-                massage.date = currentDate;
-                massage.id = front.id;
                 massage.item = "Deluxe Ultra Massage";
                 it->second.transactions.push_back(massage);
                 t.push_back(massage);
@@ -677,5 +681,5 @@ void incrementMassageQueue(map<string, GymMember>& gM, vector<Transaction>& t, q
             }
             
         }
-        }
     }
+}
