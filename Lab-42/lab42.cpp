@@ -305,7 +305,27 @@ void addGymMember(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
 void removeGymMember(map<string, GymMember>& gM){
-    cout << "Coming soon..." << endl;
+    string remove;
+    bool found = false;
+    GymMember exist;
+    cout << "What is the name of the member you'd like to remove?: ";
+    while(!found){
+        getline(cin, remove);
+            
+        for(auto& pair: gM){
+            if(pair.second.name == remove){
+                    exist = pair.second;
+                    found = true;
+                    break;
+            }
+        }
+
+        if(!found){
+            cout << "Member not found, please enter a valid member's name: ";
+        }
+    }
+    gM.erase(exist.id);
+    cout << "Member has been removed from the gym." << endl << endl;
 }
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
     int choice;
