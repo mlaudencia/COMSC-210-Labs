@@ -6,6 +6,7 @@
 #include <string>
 #include <sstream>
 #include <algorithm>
+#include <cstdlib>
 #include <queue>
 
 using namespace std;
@@ -13,6 +14,8 @@ using namespace std;
 const int cinIgnoreLimit = 100000;
 const int renewalDayCutoff = 30;
 const int currentDate = 202605015;
+const int minId = 100000;
+const int maxId = 999999;
 
 struct Transaction{
     string item;
@@ -42,6 +45,8 @@ void modifyMemberName(map<string, GymMember>& gM);
 int main(){
 
     cout << fixed << setprecision(2);
+    srand(time(0));
+
     map<string, GymMember> gymMembers;
     vector<Transaction> gymTransactions;
 
@@ -304,7 +309,9 @@ void searchGymMember(const map<string, GymMember>& gM){
 void addGymMember(map<string, GymMember>& gM){
     string newName;
     GymMember newMember;
+    int newId;
     bool empty = false;
+    bool unique = false;
     cout << "What is the name of the new member?: ";
     cin.ignore(cinIgnoreLimit, '\n');
     while(!empty){
@@ -315,6 +322,13 @@ void addGymMember(map<string, GymMember>& gM){
             else{
                 cout << "Invalid input, please enter a valid name: ";
             }
+    }
+    while(!unique){
+        newId = rand() % (maxId - minId + 1);
+        auto it = gM.begin();
+        if(it == gM.end()){
+            
+        }
     }
 
 }
