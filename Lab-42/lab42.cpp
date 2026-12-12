@@ -302,7 +302,21 @@ void searchGymMember(const map<string, GymMember>& gM){
 }
 
 void addGymMember(map<string, GymMember>& gM){
-    cout << "Coming soon..." << endl;
+    string newName;
+    GymMember newMember;
+    bool empty = false;
+    cout << "What is the name of the new member?: ";
+    cin.ignore(cinIgnoreLimit, '\n');
+    while(!empty){
+        getline(cin, newName);
+            if(!newName.empty()){
+                empty = true;
+            }
+            else{
+                cout << "Invalid input, please enter a valid name: ";
+            }
+    }
+
 }
 void removeGymMember(map<string, GymMember>& gM){
     string remove;
