@@ -356,20 +356,22 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
         latest.item = item;
         exist.transactions.push_back(latest);
         t.push_back(latest);
-        cout << "Transaction has been completed.";
+        cout << endl;
+        cout << "Transaction has been completed." << endl;
         cout << "Date: " << latest.date << " ID: " << latest.id << " Amount: ";
         cout << latest.amount << " Item: " << latest.item << endl << endl;
     }
     else{
         bool found = false;
-        cout << "Please enter the full name of the member making the transaction ";
+        GymMember* exist = nullptr;
+        cout << "Please enter the full name of the member making the transaction: ";
         cin.ignore(cinIgnoreLimit, '\n');
         while(!found){
             getline(cin, search);
             
-            for(const auto& pair: gM){
+            for(auto& pair: gM){
                 if(pair.second.name == search){
-                    GymMember& exist = gM.at(search);
+                    exist = &pair.second;
                     found = true;
                     break;
                 }
@@ -402,11 +404,12 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
         Transaction latest;
         latest.amount = amount;
         latest.date = currentDate;
-        latest.id = exist.id;
+        latest.id = exist->id;
         latest.item = item;
-        exist.transactions.push_back(latest);
+        exist->transactions.push_back(latest);
         t.push_back(latest);
-        cout << "Transaction has been completed.";
+        cout << endl;
+        cout << "Transaction has been completed." << endl;
         cout << "Date: " << latest.date << " ID: " << latest.id << " Amount: ";
         cout << latest.amount << " Item: " << latest.item << endl << endl;
 
