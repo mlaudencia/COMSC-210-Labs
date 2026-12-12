@@ -17,6 +17,8 @@ const int currentDate = 202605015;
 const int minId = 100000;
 const int maxId = 999999;
 const int memberShipCost = 49.99;
+const int queueMin = 5;
+const int queueMax = 10;
 
 struct Transaction{
     string item;
@@ -50,6 +52,7 @@ int main(){
 
     map<string, GymMember> gymMembers;
     vector<Transaction> gymTransactions;
+    queue<GymMember> massageQueue;
 
     ifstream inFile("gymMemberList.txt");
     if(!inFile){
@@ -106,6 +109,11 @@ int main(){
                 it->second.transactions.push_back(transaction);
             }
            }
+    }
+
+    int numQueue = rand() % (queueMax - queueMin + 1) + queueMin;
+    for(int i = 0; i < numQueue; i++){
+        
     }
 
     sort(gymTransactions.begin(), gymTransactions.end(), 
@@ -166,7 +174,7 @@ int main(){
                     addTransaction(gymMembers, gymTransactions);
                     break;
                 case 9:
-                    refundTransaction(gymMembers);
+                    refundTransaction(gymMembers, gymTransactions);
                     break;
                 case 10:
                     modifyMemberName(gymMembers);
@@ -502,11 +510,12 @@ void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
                     break;
                 }
             }
-        if(!found1){
-            cout << "A member with name " << refundName << " was not found in ";
-            cout << "our database." << endl << endl;
+            if(!found1){
+                cout << "A member with name " << refundName << " was not found in ";
+                cout << "our database." << endl;
+                cout << "Please enter a name of a member from the gym: ";
+            }
         }
-    }
         else{
             cout << "Please enter a name: ";
         }
@@ -521,18 +530,21 @@ void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
         while(!found2){
             getline(cin, itemName);
             if(!itemName.empty()){
-                for(Transaction t: refundPerson->transactions){
-                    if(itemName == t.item){
+                for(Transaction te: refundPerson->transactions){
+                    if(itemName == te.item){
                         found2 = true;
-                        refundAmt = -(t.amount);
+                        refundAmt = -abs(te.amount);
                         break;
                     }
                 }
+                if(!found2){
+                    cout << "A " << itemName << " item was not found in ";
+                    cout << refundPerson->name << "'s transaction list." << endl;
+                    cout << "Please enter a valid item to be refunded: ";
             }
-            if(!found2){
-                cout << "A " << itemName << " item was not found in ";
-                cout << refundPerson->name << "'s transaction list.";
-                cout << endl << endl;
+        }
+        else{
+                cout << "Please enter the name of the item: ";
             }
         }
         Transaction refund;
