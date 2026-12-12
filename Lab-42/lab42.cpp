@@ -40,7 +40,7 @@ void searchGymMember(const map<string, GymMember>& gM);
 void addGymMember(map<string, GymMember>& gM, vector<Transaction>& t);
 void removeGymMember(map<string, GymMember>& gM);
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
-void refundTransaction(map<string, GymMember>& gM);
+void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
 void modifyMemberName(map<string, GymMember>& gM);
 
 int main(){
@@ -329,7 +329,6 @@ void addGymMember(map<string, GymMember>& gM, vector<Transaction>& t){
     while(!unique){
         newId = rand() % (maxId - minId + 1) + minId;
         newIdString = to_string(newId);
-        auto it = gM.begin();
         if(gM.find(newIdString) == gM.end()){
             unique = true;
         }
@@ -484,8 +483,34 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
     cout << endl;
     
 }
-void refundTransaction(map<string, GymMember>& gM){
-    cout << "Coming soon..." << endl;
+void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
+    string refundName;
+    string itemName;
+    GymMember* refundPerson = nullptr;
+    bool found = false;
+    cout << "What is the name of the member who would like a refund?: ";
+    cin.ignore(cinIgnoreLimit, '\n');
+    while(!found){
+        getline(cin, refundName);
+        if(!refundName.empty()){
+            for(auto& pair: gM){
+                if(pair.second.name == refundName){
+                    found = true;
+                    refundPerson = &pair.second;
+                    break;
+                }
+            }
+            cout << "A member with name " << refundName << " was not found in ";
+            cout << "our database." << endl << endl;
+        }
+        else{
+            cout << "Please enter a name: ";
+        }
+    }
+    if(refundPerson->transactions.empty()){
+        cout 
+    }
+
 }
 void modifyMemberName(map<string, GymMember>& gM){
     string changeName;
