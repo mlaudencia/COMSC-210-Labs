@@ -38,6 +38,7 @@ void displayMemberships(map<string, GymMember> gM);
 void displayMemberTransactions(const map<string, GymMember>& gM);
 void displayAllTransactions(const vector<Transaction>& aT);
 void displayOverdueRenewals(map<string, GymMember> gM);
+void displayMassageQueue(const queue<GymMember>& q);
 void searchGymMember(const map<string, GymMember>& gM);
 void addGymMember(map<string, GymMember>& gM, vector<Transaction>& t);
 void removeGymMember(map<string, GymMember>& gM);
@@ -113,7 +114,12 @@ int main(){
 
     int numQueue = rand() % (queueMax - queueMin + 1) + queueMin;
     for(int i = 0; i < numQueue; i++){
-        
+        GymMember person;
+        int pick = rand() % gymMembers.size();
+        auto it  = gymMembers.begin();
+        advance(it, pick);
+        person = it->second;
+        massageQueue.push(person);
     }
 
     sort(gymTransactions.begin(), gymTransactions.end(), 
@@ -596,4 +602,15 @@ void modifyMemberName(map<string, GymMember>& gM){
     cout << changeName << "'s name has successfully been changed to ";
     cout << changeToName << ".";
     cout << endl << endl;
+}
+
+void displayMassageQueue(const queue<GymMember>& q){
+    queue<GymMember> copy;
+    copy = q;
+    cout << "Massage Queue from front to back: " << endl;
+    while(!copy.empty()){
+        cout << "  " << copy.front().name << endl;
+        copy.pop();
+    }
+    cout << "- End of Massage Queue-" << endl << endl;
 }
