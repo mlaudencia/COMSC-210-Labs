@@ -487,30 +487,64 @@ void refundTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
     string refundName;
     string itemName;
     GymMember* refundPerson = nullptr;
-    bool found = false;
+    double refundAmt;
+    bool found1 = false;
+    bool found2 = false;
     cout << "What is the name of the member who would like a refund?: ";
     cin.ignore(cinIgnoreLimit, '\n');
-    while(!found){
+    while(!found1){
         getline(cin, refundName);
         if(!refundName.empty()){
             for(auto& pair: gM){
                 if(pair.second.name == refundName){
-                    found = true;
+                    found1 = true;
                     refundPerson = &pair.second;
                     break;
                 }
             }
+        if(!found1){
             cout << "A member with name " << refundName << " was not found in ";
             cout << "our database." << endl << endl;
         }
+    }
         else{
             cout << "Please enter a name: ";
         }
     }
     if(refundPerson->transactions.empty()){
-        cout 
+        cout << refundPerson->name << " does not have any transactions to refund.";
+        cout << endl << endl;
+        return;
     }
-
+    else{
+        cout << "What is the item they would like a refund for?: ";
+        while(!found2){
+            getline(cin, itemName);
+            if(!itemName.empty()){
+                for(Transaction t: refundPerson->transactions){
+                    if(itemName == t.item){
+                        found2 = true;
+                        refundAmt = -(t.amount);
+                        break;
+                    }
+                }
+            }
+            if(!found2){
+                cout << "A " << itemName << " item was not found in ";
+                cout << refundPerson->name << "'s transaction list.";
+                cout << endl << endl;
+            }
+        }
+        Transaction refund;
+        refund.amount = refundAmt;
+        refund.date = currentDate;
+        refund.id = refundPerson->id;
+        refund.item = itemName;
+        refundPerson->transactions.push_back(refund);
+        t.push_back(refund);
+        cout << "A refund for the " << itemName << " has been issued.";
+        cout << endl << endl;
+    }
 }
 void modifyMemberName(map<string, GymMember>& gM){
     string changeName;
