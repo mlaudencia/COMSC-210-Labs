@@ -163,7 +163,7 @@ int main(){
                     refundTransaction(gymMembers);
                     break;
                 case 10:
-                    modifyMemberInfo(gymMembers);
+                    modifyMemberName(gymMembers);
                     break;
                 case 0:
                     cout << "Exiting program. Goodbye!" << endl;
@@ -445,19 +445,19 @@ void refundTransaction(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
 void modifyMemberName(map<string, GymMember>& gM){
-    string remove;
-    string removeId;
-    string removeName;
+    string changeName;
+    string changeToName;
+    GymMember* exist = nullptr;
     bool found = false;
-    cout << "What is the name of the member you'd like to remove?: ";
+    bool empty = false;
+    cout << "What is the current name of the member you'd like to change the name of?: ";
     cin.ignore(cinIgnoreLimit, '\n');
     while(!found){
-        getline(cin, remove);
+        getline(cin, changeName);
             
         for(auto& pair: gM){
-            if(pair.second.name == remove){
-                    removeId = pair.second.id;
-                    removeName = pair.second.name;
+            if(pair.second.name == changeName){
+                    exist = &pair.second;
                     found = true;
                     break;
             }
@@ -467,7 +467,19 @@ void modifyMemberName(map<string, GymMember>& gM){
             cout << "Member not found, please enter a valid member's name: ";
         }
     }
-    gM.erase(removeId);
-    cout << "The member, " << removeName << " has been removed from the gym.";
+    cout << "What would you like to change " << exist->name << "'s name to?: ";
+    while(!empty){
+        getline(cin, changeToName);
+        if(!changeToName.empty()){
+            empty = true;
+        }
+        else{
+            cout << "Invalid input, please enter a valid name: ";
+        }
+    }
+    exist->name = changeToName;
+
+    cout << changeName << "'s name has successfully been changed to ";
+    cout << changeToName << ".";
     cout << endl << endl;
 }
