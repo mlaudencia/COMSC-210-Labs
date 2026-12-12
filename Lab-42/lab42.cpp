@@ -16,6 +16,7 @@ const int renewalDayCutoff = 30;
 const int currentDate = 202605015;
 const int minId = 100000;
 const int maxId = 999999;
+const int memberShipCost = 49.99;
 
 struct Transaction{
     string item;
@@ -36,7 +37,7 @@ void displayMemberTransactions(const map<string, GymMember>& gM);
 void displayAllTransactions(const vector<Transaction>& aT);
 void displayOverdueRenewals(map<string, GymMember> gM);
 void searchGymMember(const map<string, GymMember>& gM);
-void addGymMember(map<string, GymMember>& gM);
+void addGymMember(map<string, GymMember>& gM, vector<Transaction>& t);
 void removeGymMember(map<string, GymMember>& gM);
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
 void refundTransaction(map<string, GymMember>& gM);
@@ -156,7 +157,7 @@ int main(){
                     searchGymMember(gymMembers);
                     break;
                 case 6:
-                    addGymMember(gymMembers);
+                    addGymMember(gymMembers, gymTransactions);
                     break;
                 case 7:
                     removeGymMember(gymMembers);
@@ -306,10 +307,12 @@ void searchGymMember(const map<string, GymMember>& gM){
     cout << "A member with that name was not found in our database." << endl << endl;
 }
 
-void addGymMember(map<string, GymMember>& gM){
+void addGymMember(map<string, GymMember>& gM, vector<Transaction>& t){
     string newName;
     GymMember newMember;
+    Transaction membershipTransaction;
     int newId;
+    string newIdString;
     bool empty = false;
     bool unique = false;
     cout << "What is the name of the new member?: ";
@@ -324,13 +327,25 @@ void addGymMember(map<string, GymMember>& gM){
             }
     }
     while(!unique){
-        newId = rand() % (maxId - minId + 1);
+        newId = rand() % (maxId - minId + 1) + minId;
+        newIdString = to_string(newId);
         auto it = gM.begin();
-        if(it == gM.end()){
-            
+        if(gM.find(newIdString) == gM.end()){
+            unique = true;
         }
     }
-
+    newMember.daysSinceRenew = 0;
+    newMember.id = newIdString;
+    newMember.name = newName;
+    membershipTransaction.amount = memberShipCost;
+    membershipTransaction.date = currentDate;
+    membershipTransaction.id = newMember.id;
+    membershipTransaction.item = "Monthly Membership";
+    newMember.transactions.push_back(membershipTransaction);
+    t.push_back(membershipTransaction);
+    gM[newMember.id] = newMember;
+    cout << "The new gym member, " << newMember.name << " has been added.";
+    cout << endl << endl;
 }
 void removeGymMember(map<string, GymMember>& gM){
     string remove;
