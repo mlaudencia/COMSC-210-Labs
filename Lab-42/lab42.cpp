@@ -37,7 +37,7 @@ void addGymMember(map<string, GymMember>& gM);
 void removeGymMember(map<string, GymMember>& gM);
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t);
 void refundTransaction(map<string, GymMember>& gM);
-void modifyMemberInfo(map<string, GymMember>& gM);
+void modifyMemberName(map<string, GymMember>& gM);
 
 int main(){
 
@@ -306,15 +306,18 @@ void addGymMember(map<string, GymMember>& gM){
 }
 void removeGymMember(map<string, GymMember>& gM){
     string remove;
+    string removeId;
+    string removeName;
     bool found = false;
-    GymMember exist;
     cout << "What is the name of the member you'd like to remove?: ";
+    cin.ignore(cinIgnoreLimit, '\n');
     while(!found){
         getline(cin, remove);
             
         for(auto& pair: gM){
             if(pair.second.name == remove){
-                    exist = pair.second;
+                    removeId = pair.second.id;
+                    removeName = pair.second.name;
                     found = true;
                     break;
             }
@@ -324,8 +327,9 @@ void removeGymMember(map<string, GymMember>& gM){
             cout << "Member not found, please enter a valid member's name: ";
         }
     }
-    gM.erase(exist.id);
-    cout << "Member has been removed from the gym." << endl << endl;
+    gM.erase(removeId);
+    cout << "The member, " << removeName << " has been removed from the gym.";
+    cout << endl << endl;
 }
 void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
     int choice;
@@ -440,6 +444,30 @@ void addTransaction(map<string, GymMember>& gM, vector<Transaction>& t){
 void refundTransaction(map<string, GymMember>& gM){
     cout << "Coming soon..." << endl;
 }
-void modifyMemberInfo(map<string, GymMember>& gM){
-    cout << "Coming soon..." << endl;
+void modifyMemberName(map<string, GymMember>& gM){
+    string remove;
+    string removeId;
+    string removeName;
+    bool found = false;
+    cout << "What is the name of the member you'd like to remove?: ";
+    cin.ignore(cinIgnoreLimit, '\n');
+    while(!found){
+        getline(cin, remove);
+            
+        for(auto& pair: gM){
+            if(pair.second.name == remove){
+                    removeId = pair.second.id;
+                    removeName = pair.second.name;
+                    found = true;
+                    break;
+            }
+        }
+
+        if(!found){
+            cout << "Member not found, please enter a valid member's name: ";
+        }
+    }
+    gM.erase(removeId);
+    cout << "The member, " << removeName << " has been removed from the gym.";
+    cout << endl << endl;
 }
